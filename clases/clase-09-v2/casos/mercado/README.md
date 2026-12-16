@@ -38,8 +38,8 @@ Este proyecto no tiene secretos en el repositorio.
 
 ## Volver a la versión anterior
 
-Si la 0.4.1 sale mal, se vuelve a la 0.4.0 en un solo comando, ya probado:
+Si la 0.4.1 sale mal, se vuelve a la versión anterior, la 0.3.0, en un solo comando. Ya está probado:
 
 ```bash
-MERCADO_VERSION=0.4.0 docker compose up -d --wait
+MERCADO_VERSION=0.3.0 docker compose up -d --wait
 ```
