@@ -21,6 +21,8 @@ revisar() { # DESCRIPCIÓN CONDICIÓN
 }
 paso() { echo "\$ $*"; eval "$*" 2>&1; echo "(código de salida: $?)"; }
 silencio() { "$@" >/dev/null 2>&1; }
+arrancar() { # COMANDO  (muestra el comando como lo escribe el estudiante y solo las líneas útiles)
+  echo "\$ $1"; eval "$1 --quiet-pull" 2>&1 | grep -vE "$filtro" | sed '/^[[:space:]]*$/d'; echo "(código de salida: ${PIPESTATUS[0]})"; }
 filtro='Waiting|Creating|Starting|Recreat|Stopping|Removing|Running|^#|^ *=>|load|transferring|DONE|naming|exporting|writing|resolve|Built|Pulled|Network|Container|Volume|Image'
 
 titulo "0 · ¿Está todo instalado?"
@@ -58,7 +60,7 @@ revisar "la versión B no tiene hallazgos (✘ 0)" "grep -q '✘ 0' /tmp/c9_aud_
 
 titulo "4 · Seguir el README versión B al pie de la letra"
 { paso "cp .env.ejemplo .env"
-  paso "docker compose up -d --build --wait --quiet-pull 2>&1 | grep -vE '$filtro' || true"
+  arrancar "docker compose up -d --build --wait"
   paso "docker compose ps --format 'table {{.Service}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'"
   paso "bash verificar.sh"
 } | tee /tmp/c9_b | guardar 04-version-b.txt "Siguiendo README-version-b.md desde una entrada limpia"
@@ -101,7 +103,7 @@ titulo "7 · BiciBarrio: seguir el README al pie de la letra"
 { paso "docker compose up -d --build"
   echo; echo "# El README no dice cómo crear el .env. Para poder seguir, el auditor adivina (y lo anota):"
   paso "cp .env.ejemplo .env"
-  paso "docker compose up -d --build --wait --quiet-pull 2>&1 | grep -vE '$filtro' || true"
+  arrancar "docker compose up -d --build --wait"
   echo; echo "# El README dice que responde en el puerto 3000:"
   paso "curl -s -o /dev/null -w '%{http_code}\n' --max-time 5 http://localhost:3000/salud"
   echo; echo "# ¿Dónde está publicada de verdad?"
@@ -142,7 +144,7 @@ titulo "9 · BiciBarrio: la corrección y la misma prueba repetida"
   sed -i 's/^MAX_MINUTOS=12$/MAX_MINUTOS=120/' .env.ejemplo
   paso "grep MAX_MINUTOS .env.ejemplo"
   paso "cp .env.ejemplo .env"
-  paso "docker compose up -d --wait 2>&1 | grep -vE '$filtro' || true"
+  arrancar "docker compose up -d --wait"
   paso "bash verificar.sh"
   echo; echo "# Corrección 2 (la prueba): verificar.sh devuelve la bicicleta al final, para poder repetirla"
   python3 - <<'PY'
@@ -167,9 +169,9 @@ cd "$L/casos/biblioteca" || exit 1
 silencio docker compose down -v
 
 titulo "10 · Biblioteca: seguir el README al pie de la letra"
-{ paso 'cd C:\\Users\\camila\\Documentos\\biblioteca'
+{ echo '$ cd C:\Users\camila\Documentos\biblioteca'; cd 'C:\Users\camila\Documentos\biblioteca' 2>&1 | sed 's/^.*line [0-9]*: /bash: /'; echo "(código de salida: 1)"
   echo; echo "# Es una ruta de Windows del computador de quien lo escribió. Sigo desde la carpeta del caso:"
-  paso "docker compose up -d --build --wait --quiet-pull 2>&1 | grep -vE '$filtro' || true"
+  arrancar "docker compose up -d --build --wait"
   paso "docker compose ps --format 'table {{.Service}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'"
   echo; echo "# «Abre http://localhost:9200 y verás el catálogo con sus 8 libros». La página pide libros.json:"
   paso "curl -s http://localhost:9200/ | grep -E '<h1>|catalogo.js'"
@@ -188,7 +190,7 @@ titulo "11 · Biblioteca: la causa, la corrección y una afirmación"
   paso "git check-ignore -v sitio/libros.json"
   echo; echo "# Corrección: generar el catálogo y reconstruir la imagen (el paso que faltaba en el README)"
   paso "bash generar-catalogo.sh"
-  paso "docker compose up -d --build --wait --quiet-pull 2>&1 | grep -vE '$filtro' || true"
+  arrancar "docker compose up -d --build --wait"
   paso "bash verificar.sh"
   echo; echo "# Afirmación: «el catálogo se actualiza solo cada vez que se presta un libro»."
   echo "# La bibliotecaria marca «Cien años de soledad» como prestado en la hoja de cálculo:"
@@ -208,7 +210,7 @@ silencio docker compose down -v
 
 titulo "12 · Mercado (Cosecha): seguir el README al pie de la letra"
 { paso "cp .env.ejemplo .env"
-  paso "docker compose up -d --build --wait --quiet-pull 2>&1 | grep -vE '$filtro' || true"
+  arrancar "docker compose up -d --build --wait"
   paso "bash verificar.sh"
   echo; echo "# El README dice 20 000 pesos. ¿Qué corre?"
   paso "docker compose exec -T mercado printenv PEDIDO_MINIMO"
@@ -222,7 +224,7 @@ titulo "13 · Mercado (Cosecha): la reversión «ya probada» y el reinicio"
   paso "git tag"
   paso "docker image ls mercado-raices --format 'table {{.Repository}}\t{{.Tag}}\t{{.ID}}\t{{.CreatedSince}}'"
   echo "# No hay etiqueta ni imagen 0.3.0. Sigo el README:"
-  paso "MERCADO_VERSION=0.3.0 docker compose up -d --wait 2>&1 | grep -vE '$filtro' || true"
+  arrancar "MERCADO_VERSION=0.3.0 docker compose up -d --wait"
   paso "docker compose ps --format 'table {{.Service}}\t{{.Image}}\t{{.Status}}'"
   echo; echo "# «Funcionó». ¿De dónde salió la 0.3.0?"
   paso "docker image ls mercado-raices --format 'table {{.Repository}}\t{{.Tag}}\t{{.ID}}\t{{.CreatedSince}}'"
@@ -250,7 +252,7 @@ titulo "14 · Mercado (Cosecha): la corrección y la misma prueba repetida"
   sed -i 's/^PEDIDO_MINIMO=2000$/PEDIDO_MINIMO=20000/; s/^WHATSAPP_TOKEN=.*/WHATSAPP_TOKEN=pon-aqui-el-token-real-solo-en-tu-.env/' .env.ejemplo
   paso "git diff .env.ejemplo"
   paso "cp .env.ejemplo .env"
-  paso "docker compose up -d --wait 2>&1 | grep -vE '$filtro' || true"
+  arrancar "docker compose up -d --wait"
   paso "docker compose exec -T mercado printenv PEDIDO_MINIMO"
   paso "bash verificar.sh"
 } | tee /tmp/c9_mc5 | guardar 34-mercado-correccion.txt "Mercado Raíces (equipo Cosecha) · corrección y prueba repetida"
