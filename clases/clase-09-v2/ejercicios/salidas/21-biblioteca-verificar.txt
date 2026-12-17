@@ -1,5 +1,5 @@
 # Biblioteca La Esquina · las pruebas (el README no las menciona)
-# Ensayo real del laboratorio · 2026-12-16 23:52 UTC
+# Ensayo real del laboratorio · 2026-12-16 23:58 UTC
 
 $ bash verificar.sh
 Probando http://localhost:9200

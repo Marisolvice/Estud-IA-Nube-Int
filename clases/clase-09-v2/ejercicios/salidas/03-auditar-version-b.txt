@@ -1,9 +1,9 @@
 # bash scripts/auditar.sh caso-mercado caso-mercado/README-version-b.md
-# Ensayo real del laboratorio · 2026-12-16 23:50 UTC
+# Ensayo real del laboratorio · 2026-12-16 23:56 UTC
 
 Proyecto: (copia limpia)/clases/clase-09-v2/caso-mercado
 README:   README-version-b.md
-Versión:  42ff184 · 2026-12-16
+Versión:  0e1227f · 2026-12-16
 
 == 1 · Arranque ==
   ✔ hay README

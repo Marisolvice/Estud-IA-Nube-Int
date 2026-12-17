@@ -1,9 +1,9 @@
 # bash scripts/auditar.sh entrada-limpia/curso/clases/clase-09-v2/casos/bici-barrio
-# Ensayo real del laboratorio · 2026-12-16 23:51 UTC
+# Ensayo real del laboratorio · 2026-12-16 23:57 UTC
 
 Proyecto: (copia limpia)/clases/clase-09-v2/casos/bici-barrio
 README:   (copia limpia)/clases/clase-09-v2/casos/bici-barrio/README.md
-Versión:  42ff184 · 2026-12-16
+Versión:  0e1227f · 2026-12-16
 
 == 1 · Arranque ==
   ✔ hay README

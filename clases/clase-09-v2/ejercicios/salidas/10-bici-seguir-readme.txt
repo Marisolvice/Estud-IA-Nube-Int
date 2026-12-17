@@ -1,5 +1,5 @@
 # BiciBarrio · siguiendo el README desde una entrada limpia
-# Ensayo real del laboratorio · 2026-12-16 23:50 UTC
+# Ensayo real del laboratorio · 2026-12-16 23:56 UTC
 
 $ docker compose up -d --build
 env file (copia limpia)/clases/clase-09-v2/casos/bici-barrio/.env not found: stat (copia limpia)/clases/clase-09-v2/casos/bici-barrio/.env: no such file or directory
@@ -8,22 +8,7 @@ env file (copia limpia)/clases/clase-09-v2/casos/bici-barrio/.env not found: sta
 # El README no dice cómo crear el .env. Para poder seguir, el auditor adivina (y lo anota):
 $ cp .env.ejemplo .env
 (código de salida: 0)
-$ docker compose up -d --build --wait --quiet-pull 2>&1 | grep -vE 'Waiting|Creating|Starting|Recreat|Stopping|Removing|Running|^#|^ *=>|load|transferring|DONE|naming|exporting|writing|resolve|Built|Pulled|Network|Container|Volume|Image' || true
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+$ docker compose up -d --build --wait
 (código de salida: 0)
 
 # El README dice que responde en el puerto 3000:

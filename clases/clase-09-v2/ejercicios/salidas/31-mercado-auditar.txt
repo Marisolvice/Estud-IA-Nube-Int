@@ -1,9 +1,9 @@
 # bash scripts/auditar.sh entrada-limpia/curso/clases/clase-09-v2/casos/mercado
-# Ensayo real del laboratorio · 2026-12-16 23:52 UTC
+# Ensayo real del laboratorio · 2026-12-16 23:58 UTC
 
 Proyecto: (copia limpia)/clases/clase-09-v2/casos/mercado
 README:   (copia limpia)/clases/clase-09-v2/casos/mercado/README.md
-Versión:  42ff184 · 2026-12-16
+Versión:  0e1227f · 2026-12-16
 
 == 1 · Arranque ==
   ✔ hay README

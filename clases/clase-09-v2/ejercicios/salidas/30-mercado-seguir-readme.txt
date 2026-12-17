@@ -1,21 +1,9 @@
 # Mercado Raíces (equipo Cosecha) · siguiendo el README desde una entrada limpia
-# Ensayo real del laboratorio · 2026-12-16 23:52 UTC
+# Ensayo real del laboratorio · 2026-12-16 23:58 UTC
 
 $ cp .env.ejemplo .env
 (código de salida: 0)
-$ docker compose up -d --build --wait --quiet-pull 2>&1 | grep -vE 'Waiting|Creating|Starting|Recreat|Stopping|Removing|Running|^#|^ *=>|load|transferring|DONE|naming|exporting|writing|resolve|Built|Pulled|Network|Container|Volume|Image' || true
-
-
-
-
-
-
-
-
-
-
-
-
+$ docker compose up -d --build --wait
 (código de salida: 0)
 $ bash verificar.sh
 Probando http://localhost:9300

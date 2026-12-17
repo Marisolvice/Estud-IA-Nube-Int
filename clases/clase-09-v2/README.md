@@ -208,9 +208,21 @@ cd estudia-nube/clases/clase-09-v2
 bash scripts/entrada-limpia.sh
 ```
 
-{{SALIDA:01}}
+```text
+== Entrada limpia de https://github.com/dlemusg/Estud-IA-Nube-Int ==
+  Carpeta:  (curso)/clases/clase-09-v2/entrada-limpia/curso
+  Versión:  0e1227f · 2026-12-16 18:55 · Clase 9 v2: guía del estudiante, salidas legibles y su índice
+  Rama:     main
+  Etiqueta: (ninguna: anota el commit de arriba como la versión revisada)
+  Revisado: 2026-12-16 23:56 UTC
 
-- [ ] Anotaste el **commit**: es la versión que estás revisando.
+== Lo que NO llegó (porque no está en Git) ==
+  ✘ clases/clase-09-v2/casos/mercado/compose.yaml pide .env y no existe en la copia limpia
+  ✘ clases/clase-09-v2/casos/bici-barrio/compose.yaml pide .env y no existe en la copia limpia
+  ✘ clases/clase-09-v2/caso-mercado/compose.yaml pide .env y no existe en la copia limpia
+```
+
+- [ ] Anotaste el **commit**: es la versión que estás revisando. El tuyo será otro (el del día de la clase), y la rama, `main`.
 - [ ] Ves que los `.env` **no llegaron**: Git no los sube. Esa es la diferencia entre el computador de quien escribe y el de cualquier otra persona.
 
 **Para entender · qué hizo el script.** Descargó el curso desde GitHub en `entrada-limpia/curso`, como lo haría otra persona, y comparó lo que piden los archivos de Compose de esta clase con lo que llegó. No te cambia de carpeta: sigues en `clases/clase-09-v2`. Esta misma copia limpia la vas a usar en el ejercicio 4 con tu equipo.
@@ -232,7 +244,11 @@ cd /Users/laura/Documents/nube/mercado
 docker compose up -d --build
 ```
 
-{{SALIDA:02}}
+```text
+bash: cd: /Users/laura/Documents/nube/mercado: No such file or directory
+
+env file (copia limpia)/clases/clase-09-v2/caso-mercado/.env not found: stat ...: no such file or directory
+```
 
 - [ ] La ruta es del computador de quien escribió el README: en el tuyo no existe.
 - [ ] Compose se detiene antes de construir nada, porque falta el `.env`.
@@ -247,9 +263,30 @@ cd ../../../../..       # sales de la copia limpia y vuelves a tu clases/clase-0
 bash scripts/auditar.sh caso-mercado caso-mercado/README-version-a.md
 ```
 
-{{SALIDA:03A}}
+```text
+== 1 · Arranque ==
+  ✘ el README usa rutas de un computador personal:
+      línea 12:cd /Users/laura/Documents/nube/mercado
+  ✘ el README no dice qué versión describe
+== 5 · Configuración y secretos ==
+  ✔ hay un .env de ejemplo
+  ✘ Compose necesita .env y el README no dice cómo crearlo
+== 6 · Pruebas ==
+  ✘ el README cita una captura en vez de un comando que otra persona pueda repetir
+== 7 · Reversión ==
+  ✔ el README habla de reversión
+  ? ¿cita una prueba de esa reversión, con versión y fecha? ¿cubre datos y configuración?  (revisar a mano)
+== Afirmaciones para seguir hasta su prueba ==
+  ? línea 6:API de pedidos para la cooperativa Mercado Raíces. Está lista para producción, es confiable y
+  ? línea 24:Volvemos a la versión anterior en menos de un minuto, sin perder ningún pedido.
+  ? línea 28:La API está monitoreada 24/7.
+== Resumen ==
+  ✔ 13   ✘ 4   ? 5
+```
 
-- [ ] Cuentas los ✘ y las afirmaciones para seguir (las líneas con ?).
+- [ ] Cuentas cuatro ✘ y tres afirmaciones para seguir.
+
+El ensayo muestra también las secciones con ✔ que aquí se omiten: lo importante son las ✘ y las ?.
 
 Los cinco `..` te sacan de la copia limpia (`caso-mercado` → `clase-09-v2` → `clases` → `curso` → `entrada-limpia` → tu `clase-09-v2`). Compruébalo con `pwd`: debe terminar en `clases/clase-09-v2`, sin `entrada-limpia`.
 
@@ -268,7 +305,19 @@ docker compose ps
 bash verificar.sh
 ```
 
-{{SALIDA:04}}
+```text
+SERVICE   IMAGE                  STATUS                   PORTS
+mercado   mercado-raices:0.4.0   Up 5 seconds (healthy)   0.0.0.0:9000->8080/tcp
+
+Probando http://localhost:9000
+  ✔ M1 · /salud responde (200)
+  ✔ M2 · el catálogo trae Papa criolla (sí)
+  ✔ M3 · un pedido pequeño se rechaza (422)
+      mensaje: Pedido mínimo: 20000 pesos
+  ✔ M4 · un pedido válido se crea (201)
+  ✔ M5 · el pedido creado se puede consultar (200)
+Resultado: 5 de 5 pruebas pasan.
+```
 
 - [ ] Llegaste a «5 de 5» sin preguntarle nada a nadie.
 - [ ] La salida es **igual** a la que el README B dice que debes ver.
@@ -307,7 +356,17 @@ Debes ver: `pwd` termina en `clases/clase-09-v2` y la ruta **no** contiene `entr
 
 Con el mismo commit y la misma imagen, el profesor cambia solo el `.env` (`PEDIDO_MINIMO=0`, como lo tenía alguien en su computador para probar rápido) y repite las pruebas:
 
-{{SALIDA:05}}
+```text
+$ docker compose exec -T mercado printenv PEDIDO_MINIMO
+0
+$ bash verificar.sh
+  ✔ M1 · /salud responde (200)
+  ✔ M2 · el catálogo trae Papa criolla (sí)
+  ✘ M3 · un pedido pequeño se rechaza: esperaba 422 y llegó 201
+  ✔ M4 · un pedido válido se crea (201)
+  ✔ M5 · el pedido creado se puede consultar (200)
+Resultado: 1 prueba(s) fallan.
+```
 
 **Para entender.** Si esa persona hubiera escrito en su README «los pedidos pequeños se rechazan» habría estado describiendo una configuración **distinta** de la que ejecutó. ¿Cómo lo reconoces? Preguntándole al sistema que corre, no al README: `printenv`, `docker compose ps`, la versión que responde. Si la evidencia no dice con qué configuración corrió, anótalo como duda. Lo vas a necesitar en el ejercicio 4.
 
@@ -547,9 +606,21 @@ docker compose up -d --wait
 bash repetir.sh 10
 ```
 
-{{SALIDA:06}}
+```text
+# Con dos procesos
+  vuelta  1: falla → M5 · el pedido creado se puede consultar: esperaba 200 y llegó 404
+  vuelta  2: falla → M5 · el pedido creado se puede consultar: esperaba 200 y llegó 404
+  vuelta  3: 5 de 5
+  vuelta  4: 5 de 5
+  vuelta  5: falla → M5 · el pedido creado se puede consultar: esperaba 200 y llegó 404
+  ...
+Resultado: 3 de 10 vueltas pasan completas.
 
-- [ ] Viste fallar M5 con dos procesos (el número de vueltas puede ser distinto: es al azar).
+# Con un proceso (la corrección)
+Resultado: 10 de 10 vueltas pasan completas.
+```
+
+- [ ] Viste fallar M5 con dos procesos (el número de vueltas puede ser distinto de 3: es al azar).
 - [ ] Con un proceso, 10 de 10.
 
 **Para entender.** Fíjate en tres cosas. La prueba no estaba mal: **encontró** el defecto; borrarla habría escondido el problema. La corrección no agrega nada nuevo: quita una causa. Y el efecto se comprueba con la misma prueba de antes, no con una nueva. Ojo: un solo proceso arregla la consulta, pero los pedidos siguen en memoria. Eso se declara como limitación.

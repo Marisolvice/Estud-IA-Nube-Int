@@ -1,23 +1,12 @@
 # Biblioteca La Esquina · siguiendo el README desde una entrada limpia
-# Ensayo real del laboratorio · 2026-12-16 23:52 UTC
+# Ensayo real del laboratorio · 2026-12-16 23:58 UTC
 
-$ cd C:\\Users\\camila\\Documentos\\biblioteca
+$ cd C:\Users\camila\Documentos\biblioteca
 bash: cd: C:\Users\camila\Documentos\biblioteca: No such file or directory
 (código de salida: 1)
 
 # Es una ruta de Windows del computador de quien lo escribió. Sigo desde la carpeta del caso:
-$ docker compose up -d --build --wait --quiet-pull 2>&1 | grep -vE 'Waiting|Creating|Starting|Recreat|Stopping|Removing|Running|^#|^ *=>|load|transferring|DONE|naming|exporting|writing|resolve|Built|Pulled|Network|Container|Volume|Image' || true
-
-
-
-
-
-
-
-
-
-
-
+$ docker compose up -d --build --wait
 (código de salida: 0)
 $ docker compose ps --format 'table {{.Service}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
 SERVICE      IMAGE              STATUS                   PORTS

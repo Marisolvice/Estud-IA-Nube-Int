@@ -1,5 +1,5 @@
 # Mercado Raíces (equipo Cosecha) · corrección y prueba repetida
-# Ensayo real del laboratorio · 2026-12-16 23:53 UTC
+# Ensayo real del laboratorio · 2026-12-16 23:59 UTC
 
 # Corrección: el pedido mínimo que dice el README, y el token fuera del repositorio
 $ git diff .env.ejemplo
@@ -18,7 +18,7 @@ index 3766975..d307fc2 100644
 (código de salida: 0)
 $ cp .env.ejemplo .env
 (código de salida: 0)
-$ docker compose up -d --wait 2>&1 | grep -vE 'Waiting|Creating|Starting|Recreat|Stopping|Removing|Running|^#|^ *=>|load|transferring|DONE|naming|exporting|writing|resolve|Built|Pulled|Network|Container|Volume|Image' || true
+$ docker compose up -d --wait
 (código de salida: 0)
 $ docker compose exec -T mercado printenv PEDIDO_MINIMO
 20000

@@ -1,5 +1,5 @@
 # BiciBarrio · ¿el préstamo sobrevive a un reinicio?
-# Ensayo real del laboratorio · 2026-12-16 23:51 UTC
+# Ensayo real del laboratorio · 2026-12-16 23:57 UTC
 
 # Presto una bicicleta y anoto el número del préstamo
 $ curl -s -X POST http://localhost:9100/prestamos -H 'Content-Type: application/json' -d '{"usuario":"ana","estacion":"biblioteca"}'

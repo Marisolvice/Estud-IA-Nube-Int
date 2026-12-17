@@ -1,5 +1,5 @@
 # BiciBarrio · corrección y prueba repetida
-# Ensayo real del laboratorio · 2026-12-16 23:51 UTC
+# Ensayo real del laboratorio · 2026-12-16 23:57 UTC
 
 # Corrección 1 (configuración): la junta acordó 120 minutos
 $ grep MAX_MINUTOS .env.ejemplo
@@ -7,7 +7,7 @@ MAX_MINUTOS=120
 (código de salida: 0)
 $ cp .env.ejemplo .env
 (código de salida: 0)
-$ docker compose up -d --wait 2>&1 | grep -vE 'Waiting|Creating|Starting|Recreat|Stopping|Removing|Running|^#|^ *=>|load|transferring|DONE|naming|exporting|writing|resolve|Built|Pulled|Network|Container|Volume|Image' || true
+$ docker compose up -d --wait
 (código de salida: 0)
 $ bash verificar.sh
 Probando http://localhost:9100
